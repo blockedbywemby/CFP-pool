@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CFP Bracket Pool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#111111;--mute:#6a6a6a;--line:#e7e2d4;--gold:#C9A227;--goldink:#86650f;--sel:#fbf1d2;--ok:#1f7a3a;--okbg:#e6f4ea;--bad:#b42318;--top:#0b0b0b;--topink:#f5f5f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#161616;--ink:#f3f3f3;--mute:#9b9b9b;--line:#2d2d2d;--goldink:#e3c058;--sel:#2b2410;--ok:#5fcb80;--okbg:#14301d;--bad:#ff6b5e;--top:#000}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--top);color:var(--topink);border-bottom:3px solid var(--gold)}
+.hd{max-width:1100px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:22px;letter-spacing:.02em;text-transform:uppercase;font-weight:900}
+.hd h1 span{color:var(--gold)}
+#status{color:#bdbdbd;font-size:13px;margin:0}
+#who{margin-left:auto;font-size:13px;color:#bdbdbd}#who button{font:inherit;color:var(--gold);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0 0 0 6px}
+main{max-width:1100px;margin:0 auto;padding:0 16px 32px}
+h3{margin:0 0 8px;font-size:12px;color:var(--goldink);text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+#bug{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:10px auto 0;padding:0 16px}
+#bug::-webkit-scrollbar{display:none}
+.sb{flex:0 0 auto;min-width:176px;padding:8px 12px;border-left:1px solid #262626;font-size:13px}
+.sb:first-child{border-left:0;padding-left:0}
+.sb .st{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--gold);margin-bottom:4px;display:flex;gap:6px;align-items:center}
+.sb .st.live{color:#ff5a4a}.dot{width:7px;height:7px;border-radius:50%;background:#ff3b2f;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.sb .tm{display:flex;align-items:center;gap:8px;padding:2px 0}.sb .tm b{margin-left:auto;font-variant-numeric:tabular-nums;font-size:16px}
+.sb .tm.lose{opacity:.5}.sb .ln{font-size:11px;color:#9a9a9a;margin-top:3px}
+nav{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+nav button,.btn,.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px}
+nav button.on,.chip.on{background:var(--ink);border-color:var(--ink);color:var(--gold);font-weight:700}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#111;font-weight:800}
+.btn.warn{background:#111;border-color:var(--gold);color:var(--gold);font-weight:800}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+input[type=text],input[type=number],input[type=password],input[type=datetime-local],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px}
+label{display:block;font-size:12px;color:var(--mute);margin:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.game{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;background:var(--card)}
+.gh{font-size:12px;color:var(--mute);padding:7px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.gh b{color:var(--goldink)}
+.team{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-left:5px solid var(--c,var(--line));padding:8px 10px;cursor:pointer;min-height:44px}
+.game>.team:last-child{border-bottom:0}
+.team:disabled{cursor:default}.team.tbd{color:var(--mute)}
+.team.win{background:var(--sel);font-weight:700;box-shadow:inset 0 0 0 2px var(--gold)}.team.good{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}
+.pts{margin-left:auto;font-size:12px;color:var(--mute);font-weight:700;white-space:nowrap}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-weight:900;letter-spacing:-.02em;flex:0 0 auto;overflow:hidden;background:#fff;border:1px solid #ddd}
+.logo img{width:82%;height:82%;object-fit:contain}
+.logo.lg{width:46px;height:46px}
+.seed{color:var(--mute);font-size:12px;min-width:16px}
+.ok{color:var(--ok);font-weight:800}.bad{color:var(--bad);font-weight:800}
+.msg{color:var(--mute);font-size:14px;padding:4px 0}
+.err{color:var(--bad);font-size:14px;padding:4px 0}
+.sticky{position:sticky;bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px rgba(0,0,0,.15);border-color:var(--gold)}
+.locked{display:inline-flex;gap:6px;align-items:center;font-weight:800;color:var(--goldink)}
+.pc{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;background:var(--card)}
+.mu{display:grid;grid-template-columns:1fr auto 1fr}
+.side{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;font:inherit;color:var(--ink);background:transparent;border:0;cursor:pointer;min-height:44px;text-align:center}
+.side small{color:var(--mute);font-size:11px}.side:disabled{cursor:default}
+.at{align-self:center;color:var(--mute);font-weight:800;font-size:13px}
+.opts{display:grid;grid-template-columns:1fr 1fr}
+.opt{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:0;padding:9px 6px;cursor:pointer;min-height:40px;display:flex;justify-content:center;gap:6px;align-items:center}
+.opt+.opt{border-left:1px solid var(--line)}.opt:disabled{cursor:default}
+.sel{background:var(--sel);font-weight:800;box-shadow:inset 0 0 0 2px var(--gold)}.sel.good{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}
+.sel.miss{box-shadow:inset 0 0 0 2px var(--bad)}
+.olab{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:4px 0 0;border-top:1px solid var(--line)}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:820px){.pv{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;overflow-x:auto}
+.mcol{display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.mg{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.mt{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:13px;border-left:4px solid var(--c,var(--line))}
+.mt+.mt{border-top:1px solid var(--line)}
+.mt.p{background:var(--sel);font-weight:800}.mt.p.good{background:var(--okbg)}.mt.p.miss{text-decoration:line-through;color:var(--bad)}
+.champ{text-align:center;padding:12px;border:2px solid var(--gold);border-radius:10px;margin-top:10px;background:var(--sel)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mute);font-size:12px;font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.you td{font-weight:800}.you td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.nm{font:inherit;color:var(--goldink);background:none;border:0;padding:0;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.rules li{margin:4px 0}
+.join{max-width:460px;margin:20px auto}
+</style>
+</head>
+<body>
+<header>
+<div class="hd"><h1>CFP <span>Bracket</span> Pool</h1><p id="status">Loading…</p><div id="who"></div></div>
+<div id="bug"></div>
+</header>
+<main>
+<nav id="tabs"></nav>
+<section id="v-join" hidden></section>
+<section id="v-bracket" hidden></section><section id="v-pk" hidden></section><section id="v-board" hidden></section><section id="v-player" hidden></section><section id="v-rules" hidden></section><section id="v-admin" hidden></section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ======================================================================
+   PASTE YOUR FIREBASE CONFIG HERE (Firebase console → Project settings → Your apps)
+   ====================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBqtaN8YXOgthL47Y7-3lbvzBL101B63yU",
+  authDomain: "cfp-bracket-challenge-1621e.firebaseapp.com",
+  projectId: "cfp-bracket-challenge-1621e",
+  storageBucket: "cfp-bracket-challenge-1621e.firebasestorage.app",
+  messagingSenderId: "1047373563802",
+  appId: "1:1047373563802:web:d17e9e70250e064d945c23"
+};
+/* example:
+const FIREBASE_CONFIG = {
+  apiKey: "AIza...", authDomain: "your-pool.firebaseapp.com", projectId: "your-pool",
+  storageBucket: "your-pool.appspot.com", messagingSenderId: "123", appId: "1:123:web:abc"
+};
+*/
+
+/* ---------- tournament data ---------- */
+const GAMES=[
+{id:'d',r:0,x:[{s:8},{s:9}],bowl:'First round'},{id:'b',r:0,x:[{s:6},{s:11}],bowl:'First round'},
+{id:'a',r:0,x:[{s:5},{s:12}],bowl:'First round'},{id:'c',r:0,x:[{s:7},{s:10}],bowl:'First round'},
+{id:'q1',r:1,x:[{s:1},{f:'d'}],bowl:'Peach Bowl'},{id:'q2',r:1,x:[{s:2},{f:'c'}],bowl:'Fiesta Bowl'},
+{id:'q3',r:1,x:[{s:3},{f:'b'}],bowl:'Cotton Bowl'},{id:'q4',r:1,x:[{s:4},{f:'a'}],bowl:'Rose Bowl'},
+{id:'s1',r:2,x:[{f:'q1'},{f:'q4'}],bowl:'Semifinal'},{id:'s2',r:2,x:[{f:'q2'},{f:'q3'}],bowl:'Semifinal'},
+{id:'f',r:3,x:[{f:'s1'},{f:'s2'}],bowl:'National Championship'}];
+const MAPORDER=[['d','a','b','c'],['q1','q4','q3','q2'],['s1','s2'],['f']];
+const G=Object.fromEntries(GAMES.map(g=>[g.id,g]));
+const RN=['First round','Quarterfinals','Semifinals','Championship'],RS=['R1','QF','SF','Final'];
+const BASE=[10,20,40,80],RM=[1,1.5,2,3];
+/* seed: [name, abbr, color, text color, ESPN team id] */
+const TEAMS={1:['Georgia','UGA','#BA0C2F','#fff',61],2:['Utah','UTAH','#CC0000','#fff',254],3:['Notre Dame','ND','#0C2340','#C99700',87],4:['Wake Forest','WAKE','#000','#9E7E38',154],
+5:['Texas','TEX','#BF5700','#fff',251],6:['Tennessee','TENN','#FF8200','#fff',2633],7:['Miami','MIA','#005030','#F47321',2390],8:['BYU','BYU','#0047BB','#fff',252],
+9:['Indiana','IU','#990000','#fff',84],10:['Texas Tech','TTU','#000','#CC0000',2641],11:['Iowa','IOWA','#000','#FFCD00',2294],12:['Boise State','BSU','#0033A0','#FF6600',68]};
+const BYESPN={};for(const s in TEAMS)BYESPN[TEAMS[s][4]]=+s;
+const BYNAME={};for(const s in TEAMS)BYNAME[TEAMS[s][0].toLowerCase()]=+s;
+const FUT={1:116,3:335,5:875,7:1000,4:1800,2:1800,6:2300,9:2800,11:4100,10:6200,8:6800,12:90000};
+const DEF={a:{fav:0,sp:18.5,tot:51.5,mlA:-1100,mlB:700},b:{fav:0,sp:4.5,tot:36.5,mlA:-205,mlB:170},
+c:{fav:0,sp:7.5,tot:62.5,mlA:-310,mlB:250},d:{fav:1,sp:1.5,tot:43.5,mlA:-102,mlB:-118}};
+const KICK={d:'2026-12-19T01:00:00Z',b:'2026-12-19T17:00:00Z',a:'2026-12-19T20:30:00Z',c:'2026-12-20T00:30:00Z',
+q3:'2027-01-01T17:00:00Z',q1:'2027-01-01T21:00:00Z',f:'2027-01-26T00:30:00Z'};
+const ESPN_URL='https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&groups=80&limit=200&dates=20261218-20270126';
+
+let fs=null,authUid=null,uid=null,isOwner=false,adminPid=null;
+let cfg={lines:{},live:{},kick:{},lateOk:false},players=[],pkAll={},entries=[];
+let mine={name:'',tb:'',picks:{},pk:{},sub:false};
+let ESP={},LIVE={},RES={},espnOk=null;
+let tab='bracket',pkRound=0,boardMode='all',viewUid=null,cfgReady=false,draftT=null;
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- helpers ---------- */
+function h(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n==='style')e.style.cssText=v;else if(n==='class')e.className=v;else e[n]=v}e.append(...k.filter(x=>x!=null&&x!==false));return e}
+const $=id=>document.getElementById(id);
+const nm=s=>TEAMS[s][0],ab=s=>TEAMS[s][1];
+const slot=(x,w)=>x.s!==undefined?x.s:(w[x.f]||null);
+const teams=(gid,w)=>G[gid].x.map(x=>slot(x,w));
+const pairKey=t=>Math.min(t[0],t[1])+'-'+Math.max(t[0],t[1]);
+const imp=ml=>ml<0?-ml/(-ml+100):100/(ml+100);
+const mult=p=>Math.min(3,Math.max(0.5,0.5/p));
+function logo(s,lg){const t=TEAMS[s];const w=h('span',{class:'logo'+(lg?' lg':'')});
+  const img=h('img',{src:'https://a.espncdn.com/i/teamlogos/ncaa/500/'+t[4]+'.png',alt:t[0],loading:'lazy'});
+  img.onerror=()=>{w.replaceChildren(t[1]);w.style.cssText=`background:${t[2]};color:${t[3]};border-color:${t[2]};font-size:${t[1].length>3?(lg?10:8):(lg?12:10)}px`};
+  w.append(img);return w}
+const RATE={};for(const s in TEAMS){RATE[s]=Math.pow(imp(FUT[s]),1/(s<=4?3:4))}
+function pBT(s,o){const a=RATE[s]**2,b=RATE[o]**2;return a/(a+b)}
+const brPts=(r,s,o)=>Math.round(BASE[r]*mult(pBT(s,o)));
+const homeIdx=t=>t[0]<t[1]?0:1;
+
+/* live scores: commissioner override > ESPN */
+function computeLive(){
+  LIVE={};RES={};
+  for(const g of GAMES){const t=teams(g.id,RES);let L=cfg.live&&cfg.live[g.id];
+    if(!L&&t[0]&&t[1]){const e=ESP[pairKey(t)];if(e&&e.state!=='pre')L={a:e.sc[t[0]],b:e.sc[t[1]],st:e.st,fin:e.fin,src:'espn'}}
+    if(L){LIVE[g.id]=L;if(L.fin&&t[0]&&t[1]&&+L.a!==+L.b)RES[g.id]=+L.a>+L.b?t[0]:t[1]}}
+}
+const results=()=>RES;
+const liveOf=g=>LIVE[g];
+function espnOf(gid){const t=teams(gid,RES);return t[0]&&t[1]?ESP[pairKey(t)]:null}
+function kickOf(g){const v=(cfg.kick&&cfg.kick[g]);if(v)return Date.parse(v);const e=espnOf(g);if(e&&e.date)return Date.parse(e.date);return KICK[g]?Date.parse(KICK[g]):NaN}
+function lineOf(g){
+  if(cfg.lines&&cfg.lines[g])return cfg.lines[g];if(DEF[g])return DEF[g];
+  const e=espnOf(g),t=teams(g,RES);if(!e||!e.odds||!t[0])return null;const o=e.odds;
+  if(o.favSeed==null||o.sp==null||o.tot==null)return null;
+  return{fav:o.favSeed===t[0]?0:1,sp:o.sp,tot:o.tot,mlA:o.ml?o.ml[t[0]]:null,mlB:o.ml?o.ml[t[1]]:null};
+}
+function winP(gid,t,i,ln){const L=ln||lineOf(gid);if(L&&L.mlA!=null&&L.mlB!=null&&L.mlA!==''&&L.mlB!==''){const a=imp(+L.mlA),b=imp(+L.mlB);return(i===0?a:b)/(a+b)}return pBT(t[i],t[1-i])}
+const fmtKick=g=>{const k=kickOf(g);return isNaN(k)?'Time TBD':new Date(k).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+function started(g){const L=liveOf(g);if(L&&(L.fin||(L.st&&!/^not/i.test(L.st))))return true;const k=kickOf(g);return !isNaN(k)&&Date.now()>=k}
+const bracketLocked=()=>!cfg.lateOk&&started('d');
+function setPick(w,g,s){w[g]=s;for(const X of GAMES){const t=teams(X.id,w);if(w[X.id]&&w[X.id]!==t[0]&&w[X.id]!==t[1])delete w[X.id]}}
+const pkDone=p=>p&&p.at;
+
+/* ---------- ESPN scoreboard ---------- */
+async function pollEspn(){
+  try{
+    const r=await fetch(ESPN_URL,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+    const j=await r.json(),out={};
+    for(const ev of (j.events||[])){
+      const c=ev.competitions&&ev.competitions[0];if(!c)continue;
+      const cs=(c.competitors||[]).map(x=>({seed:BYESPN[+x.team.id]||BYNAME[String(x.team.location||'').toLowerCase()],sc:parseInt(x.score,10)||0,abbr:x.team.abbreviation,ha:x.homeAway}));
+      if(cs.length!==2||!cs[0].seed||!cs[1].seed)continue;
+      const st=(c.status||ev.status||{}).type||{};
+      const e={sc:{[cs[0].seed]:cs[0].sc,[cs[1].seed]:cs[1].sc},st:st.shortDetail||st.detail||'',state:st.state||'pre',fin:!!st.completed,date:ev.date};
+      const od=c.odds&&c.odds[0];
+      if(od){const o={tot:od.overUnder!=null?+od.overUnder:null,sp:null,favSeed:null,ml:null};
+        const m=/^([A-Z&.\- ]+?)\s+(-?\d+(\.\d+)?)$/.exec(String(od.details||'').trim());
+        if(m){const fav=cs.find(x=>x.abbr===m[1]);if(fav){o.favSeed=fav.seed;o.sp=Math.abs(+m[2])}}
+        const hm=cs.find(x=>x.ha==='home'),aw=cs.find(x=>x.ha==='away');
+        const hml=od.homeTeamOdds&&od.homeTeamOdds.moneyLine,aml=od.awayTeamOdds&&od.awayTeamOdds.moneyLine;
+        if(hm&&aw&&hml!=null&&aml!=null)o.ml={[hm.seed]:+hml,[aw.seed]:+aml};
+        e.odds=o}
+      out[pairKey([cs[0].seed,cs[1].seed])]=e;
+    }
+    ESP=out;espnOk=true;
+  }catch(err){espnOk=false}
+  refresh();
+}
+
+/* ---------- scoring (submitted only; pick'em graded on the line at submission) ---------- */
+function bracketScore(e,R){let pts=0,c=0;if(!e.sub)return{pts,c};for(const g of GAMES){if(!R[g.id]||!e.picks||e.picks[g.id]!==R[g.id])continue;const t=teams(g.id,R);pts+=brPts(g.r,R[g.id],t[0]===R[g.id]?t[1]:t[0]);c++}return{pts,c}}
+function grade(gid,R,p){
+  const L=liveOf(gid),t=teams(gid,R);if(!p||!pkDone(p)||!L||!L.fin||!t[0]||!t[1])return null;
+  const ln=p.ln||lineOf(gid),rm=RM[G[gid].r],sc=[+L.a,+L.b],wi=sc[0]>sc[1]?0:1,o={su:null,ats:null,ou:null,pts:0};
+  if(p.w!=null){o.su=p.w===wi;if(o.su)o.pts+=Math.round(10*mult(winP(gid,t,wi,ln))*rm)}
+  if(ln&&p.s!=null){const m=(sc[ln.fav]-sc[1-ln.fav])-ln.sp,c=m>0?ln.fav:m<0?1-ln.fav:'push';o.ats=c==='push'?'push':p.s===c;if(o.ats===true)o.pts+=Math.round(10*rm)}
+  if(ln&&p.o!=null){const T=sc[0]+sc[1],c=T>ln.tot?'o':T<ln.tot?'u':'push';o.ou=c==='push'?'push':p.o===c;if(o.ou===true)o.pts+=Math.round(10*rm)}
+  if(o.su&&o.ats===true&&o.ou===true)o.pts+=Math.round(10*rm);
+  return o;
+}
+function pkStats(e,R){
+  const s={pts:0,rd:[0,0,0,0],su:[0,0],ats:[0,0,0],ou:[0,0,0]};
+  for(const g of GAMES){const o=grade(g.id,R,e.pk&&e.pk[g.id]);if(!o)continue;
+    s.pts+=o.pts;s.rd[g.r]+=o.pts;
+    if(o.su!==null)s.su[o.su?0:1]++;
+    if(o.ats!==null)s.ats[o.ats==='push'?2:o.ats?0:1]++;
+    if(o.ou!==null)s.ou[o.ou==='push'?2:o.ou?0:1]++}
+  return s;
+}
+const rec=a=>a[0]+'-'+a[1]+(a[2]?'-'+a[2]:'');
+
+/* ---------- saving ---------- */
+const errMsg=err=>/permission/i.test(String(err&&(err.code||err.message)))?'This is locked and can’t be changed.':(err&&err.message||String(err));
+async function writeMine(){
+  if(!fs||!uid)return false;
+  try{await fs.doc('players/'+uid).set({pid:uid,name:mine.name,tb:mine.tb===''||mine.tb==null?null:Number(mine.tb),picks:mine.picks,sub:!!mine.sub,subAt:mine.subAt||null,at:Date.now()});return true}
+  catch(err){alert('Could not save: '+errMsg(err));return false}
+}
+function draftSave(){if(mine.sub)return;clearTimeout(draftT);draftT=setTimeout(writeMine,900)}
+const pkDrafts=()=>LS.get('pkdraft_'+uid)||{};
+function savePkDraft(){const d={};for(const k in mine.pk)if(!pkDone(mine.pk[k]))d[k]=mine.pk[k];LS.set('pkdraft_'+uid,d)}
+function confirmBtn(label,confirmLabel,onGo,cls){
+  const b=h('button',{class:'btn '+(cls||'pri')},label);let armed=false,t=null;
+  b.onclick=async()=>{if(!armed){armed=true;b.textContent=confirmLabel;b.className='btn warn';t=setTimeout(()=>{armed=false;b.textContent=label;b.className='btn '+(cls||'pri')},4000);return}
+    clearTimeout(t);b.disabled=true;await onGo();};
+  return b;
+}
+
+/* ---------- join / log in ---------- */
+function drawJoin(){
+  const v=$('v-join');v.replaceChildren();
+  const box=h('div',{class:'join'});
+  const err=h('p',{class:'err'});
+  const name=h('input',{type:'text',placeholder:'Your name',maxLength:24});
+  const pin=h('input',{type:'password',inputMode:'numeric',placeholder:'4–8 digit PIN',maxLength:8});
+  const jb=h('button',{class:'btn pri'},'Join the pool');
+  jb.onclick=async()=>{
+    err.textContent='';const n=name.value.trim(),p=pin.value.trim();
+    if(!n){err.textContent='Enter your name.';return}
+    if(!/^\d{4,8}$/.test(p)){err.textContent='PIN must be 4 to 8 digits.';return}
+    if(players.some(x=>(x.name||'').toLowerCase()===n.toLowerCase())){err.textContent='That name is taken. If it’s you, log in below.';return}
+    jb.disabled=true;
+    try{const pid=fs.collection('players').doc().id;
+      await fs.doc('secrets/'+pid).set({pin:p});
+      await fs.doc('secrets/'+pid+'/links/'+authUid).set({pin:p});
+      await fs.doc('players/'+pid).set({pid,name:n,tb:null,picks:{},sub:false,subAt:null,at:Date.now()});
+      loggedIn(pid);
+    }catch(e){err.textContent='Couldn’t join: '+errMsg(e);jb.disabled=false}
+  };
+  const sel=h('select',{},h('option',{value:''},'Choose your name'),...players.filter(x=>x.name).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>h('option',{value:x.pid},x.name)));
+  const pin2=h('input',{type:'password',inputMode:'numeric',placeholder:'Your PIN',maxLength:8});
+  const err2=h('p',{class:'err'});
+  const lb=h('button',{class:'btn'},'Log in');
+  lb.onclick=async()=>{
+    err2.textContent='';if(!sel.value){err2.textContent='Choose your name.';return}
+    lb.disabled=true;
+    try{await fs.doc('secrets/'+sel.value+'/links/'+authUid).set({pin:pin2.value.trim()});loggedIn(sel.value)}
+    catch(e){err2.textContent=/permission/i.test(String(e&&(e.code||e.message)))?'Wrong PIN.':'Couldn’t log in: '+errMsg(e);lb.disabled=false}
+  };
+  box.append(h('div',{class:'panel'},h('h3',{},'New player'),h('p',{class:'msg'},'Pick a name and a PIN. You’ll use the PIN to log in on another phone or computer.'),
+      h('label',{},'Name'),name,h('label',{},'PIN'),pin,err,jb),
+    h('div',{class:'panel'},h('h3',{},'Already joined?'),h('label',{},'Name'),sel,h('label',{},'PIN'),pin2,err2,lb));
+  v.append(box);
+}
+function loggedIn(pid){uid=pid;LS.set('pid',pid);if(!adminPid&&/commish/.test(location.search+location.hash))offerClaim();const p=players.find(x=>x.pid===pid);if(p)loadMine(p);mine.pk=Object.assign({},pkDrafts(),pkAll[uid]||{});tab='bracket';show()}
+function logout(){LS.del('pid');uid=null;isOwner=false;tab='join';mine={name:'',tb:'',picks:{},pk:{},sub:false};document.querySelectorAll('.claim').forEach(x=>x.remove());show()}
+function loadMine(p){mine={name:p.name||'',tb:p.tb==null?'':p.tb,picks:p.picks||{},pk:Object.assign({},pkDrafts(),pkAll[p.pid]||{}),sub:!!p.sub,subAt:p.subAt||null}}
+
+/* ---------- score bug ---------- */
+function drawBug(){
+  const bug=$('bug'),R=results();bug.replaceChildren();
+  GAMES.filter(g=>{const t=teams(g.id,R);return t[0]&&t[1]}).sort((x,y)=>(kickOf(x.id)||9e15)-(kickOf(y.id)||9e15)).forEach(g=>{
+    const t=teams(g.id,R),L=liveOf(g.id),ln=lineOf(g.id),isLive=L&&!L.fin&&L.st&&!/^not/i.test(L.st),hi=homeIdx(t);
+    const box=h('div',{class:'sb'},h('div',{class:'st'+(isLive?' live':'')},isLive?h('span',{class:'dot'}):null,L&&L.fin?(L.st&&/ot/i.test(L.st)?L.st.toUpperCase():'FINAL'):isLive?L.st.toUpperCase():fmtKick(g.id).toUpperCase()));
+    [1-hi,hi].forEach(i=>{const s=t[i],v=L&&(L.fin||isLive)?String(L[i?'b':'a']):'';const lose=L&&L.fin&&+L[i?'b':'a']<+L[i?'a':'b'];
+      box.append(h('div',{class:'tm'+(lose?' lose':'')},logo(s),h('span',{},s+' '+nm(s)),h('b',{},v)))});
+    box.append(h('div',{class:'ln'},g.bowl+(ln?' · '+ab(t[ln.fav])+' -'+ln.sp+' · O/U '+ln.tot:'')));
+    bug.append(box);
+  });
+}
+
+/* ---------- my bracket ---------- */
+function buildBracket(){
+  const v=$('v-bracket');v.replaceChildren();
+  const tb=h('input',{type:'number',placeholder:'e.g. 52',value:mine.tb});
+  tb.oninput=()=>{mine.tb=tb.value;draftSave()};
+  const box=h('div',{class:'grid'}),info=h('p',{class:'msg'}),bar=h('div',{class:'panel sticky'});
+  window.drawBracket=()=>{
+    const L=bracketLocked(),R=results(),k=kickOf('d'),left=k-Date.now(),ro=L||mine.sub;
+    info.textContent=mine.sub?'Your bracket is submitted and locked. Correct picks earn the points shown.':
+      L?'Brackets are locked. You didn’t submit one in time.':
+      'Pick every game, then submit. Unsubmitted brackets don’t count'+(left>0?' (locks in '+Math.floor(left/36e5)+'h '+Math.floor(left%36e5/6e4)+'m)':'')+'.';
+    box.replaceChildren();
+    RN.forEach((n,r)=>{
+      const col=h('div',{},h('h3',{},n+' · '+BASE[r]+' base pts'));
+      GAMES.filter(g=>g.r===r).forEach(g=>{
+        const t=teams(g.id,mine.picks),card=h('div',{class:'game'},h('div',{class:'gh'},h('b',{},g.bowl),h('span',{},fmtKick(g.id))));
+        t.forEach((s,i)=>{
+          if(!s){card.append(h('button',{class:'team tbd',disabled:true},'Pick the earlier game'));return}
+          const picked=mine.picks[g.id]===s,act=R[g.id];
+          let mark=null,cls='team'+(picked?' win':'');
+          if(picked&&act&&mine.sub){mark=act===s?h('span',{class:'ok'},'✓'):h('span',{class:'bad'},'✗');if(act===s)cls+=' good'}
+          const o=t[1-i];
+          const b=h('button',{class:cls,disabled:ro,style:'--c:'+TEAMS[s][2]},logo(s),h('span',{class:'seed'},String(s)),nm(s),h('span',{class:'pts'},o?'+'+brPts(r,s,o):''),mark);
+          b.onclick=()=>{setPick(mine.picks,g.id,s);draftSave();window.drawBracket()};
+          card.append(b);
+        });
+        col.append(card);
+      });
+      box.append(col);
+    });
+    tb.disabled=ro;
+    const n=GAMES.filter(g=>mine.picks[g.id]).length;
+    bar.replaceChildren();
+    if(mine.sub)bar.append(h('span',{class:'locked'},'🔒 Bracket submitted'),h('span',{class:'msg'},mine.subAt?new Date(mine.subAt).toLocaleString():''));
+    else if(L)bar.append(h('span',{class:'msg'},'Bracket entry is closed.'));
+    else{
+      const ready=n===11&&mine.tb!=='';
+      const sb=confirmBtn('Submit bracket','Tap again to lock it in for good',async()=>{
+        if(!(GAMES.every(g=>mine.picks[g.id])&&mine.tb!=='')){alert('Pick all 11 games and fill in your tiebreaker.');window.drawBracket();return}
+        if(bracketLocked()){alert('Brackets are locked.');return}
+        clearTimeout(draftT);mine.sub=true;mine.subAt=Date.now();if(!(await writeMine())){mine.sub=false;mine.subAt=null}window.drawBracket();});
+      sb.disabled=!ready;
+      bar.append(sb,h('span',{class:'msg'},n+' of 11 picked'+(ready?' · Once submitted, it can’t be changed':' · Tiebreaker and all 11 picks needed')));
+    }
+  };
+  v.append(h('div',{class:'panel'},h('label',{},'Tiebreaker: total points in the title game'),tb),info,box,bar);
+  window.drawBracket();
+}
+
+/* ---------- pick'em card (away left, home right; under left, over right) ---------- */
+function pkCard(gid,p,o){
+  const R=o.R,t=teams(gid,R),g=G[gid],card=h('div',{class:'pc'});
+  card.append(h('div',{class:'gh'},h('b',{},g.bowl),h('span',{},fmtKick(gid))));
+  if(!t[0]||!t[1]){card.append(h('div',{class:'msg',style:'padding:12px'},'Matchup set once the earlier game is final.'));return card}
+  const ln=(p&&p.ln)||lineOf(gid),hi=homeIdx(t),ai=1-hi,rm=RM[g.r],gr=grade(gid,R,p),L=liveOf(gid);
+  const res=k=>gr?gr[k]:null,cls=(on,k)=>on?'sel'+(res(k)===true?' good':res(k)===false?' miss':''):'';
+  const mk=(on,k)=>on&&gr?(res(k)==='push'?h('span',{class:'msg'},'push'):res(k)?h('span',{class:'ok'},'✓'):h('span',{class:'bad'},'✗')):null;
+  function side(i,live){const s=t[i],on=!o.hide&&p&&p.w===i;
+    const b=h('button',{class:'side '+cls(on,'su'),disabled:!o.edit},logo(s,true),h('span',{},nm(s)),
+      h('small',{},(i===hi?'Home':'Away')+(o.edit?' · +'+Math.round(10*mult(winP(gid,t,i))*rm):'')),live&&L&&(L.fin||L.st)?h('b',{},String(L[i?'b':'a'])):null,mk(on,'su'));
+    b.onclick=()=>o.onSet('w',i);return b}
+  if(o.hide){card.append(h('div',{class:'mu'},side(ai,false),h('span',{class:'at'},'@'),side(hi,false)),h('div',{class:'msg',style:'padding:8px 12px;text-align:center'},pkDone(p)?'🔒 Picks submitted · revealed at kickoff':'No picks submitted yet'));return card}
+  card.append(h('div',{class:'mu'},side(ai,true),h('span',{class:'at'},'@'),side(hi,true)));
+  if(ln){
+    const sp=i=>(ln.fav===i?'-':'+')+ln.sp;
+    const ob=(k,val,label)=>{const on=p&&p[k]===val,kk=k==='s'?'ats':'ou';const b=h('button',{class:'opt '+cls(on,kk),disabled:!o.edit},label,mk(on,kk));b.onclick=()=>o.onSet(k,val);return b};
+    card.append(h('div',{class:'olab'},'Spread'),h('div',{class:'opts'},ob('s',ai,ab(t[ai])+' '+sp(ai)),ob('s',hi,ab(t[hi])+' '+sp(hi))));
+    card.append(h('div',{class:'olab'},'Total '+ln.tot),h('div',{class:'opts'},ob('o','u','Under '+ln.tot),ob('o','o','Over '+ln.tot)));
+  }else card.append(h('div',{class:'msg',style:'padding:8px 12px'},'Spread and total open once the line is posted.'));
+  const foot=h('div',{class:'gh',style:'border-top:1px solid var(--line);border-bottom:0'});
+  if(pkDone(p))foot.append(h('span',{class:'locked'},'🔒 Submitted'),h('span',{},gr?'+'+gr.pts+' pts':L&&L.fin?'':'Hit all 3: +'+Math.round(10*rm)+' bonus'));
+  else if(o.onSubmit&&!started(gid)){const ok=p&&p.w!=null&&ln&&p.s!=null&&p.o!=null;
+    const sb=confirmBtn('Submit picks','Tap again to lock',o.onSubmit);sb.disabled=!ok;sb.style.cssText='padding:6px 12px;min-height:34px;font-size:14px';
+    foot.append(h('span',{},ok?'Ready to submit':'Pick winner, spread and total'),sb)}
+  else foot.append(h('span',{},started(gid)?'Not submitted before kickoff':'Not submitted'));
+  card.append(foot);
+  return card;
+}
+
+/* ---------- my pick'em ---------- */
+function drawPk(){
+  const v=$('v-pk');v.replaceChildren();const R=results();
+  const chips=h('nav');RN.forEach((n,r)=>{const b=h('button',{class:'chip'+(pkRound===r?' on':'')},RS[r]);b.onclick=()=>{pkRound=r;drawPk()};chips.append(b)});
+  const st=pkStats(mine,R),list=h('div',{class:'grid'});
+  GAMES.filter(g=>g.r===pkRound).forEach(g=>{
+    const p=mine.pk[g.id]||{},t=teams(g.id,R),edit=!pkDone(p)&&!started(g.id)&&!!t[1]&&!!lineOf(g.id);
+    list.append(pkCard(g.id,p,{R,edit,
+      onSet:(k,val)=>{if(pkDone(mine.pk[g.id])||started(g.id))return;mine.pk[g.id]=Object.assign({},mine.pk[g.id],{[k]:val});savePkDraft();drawPk()},
+      onSubmit:async()=>{
+        if(started(g.id)){alert('This game has kicked off.');drawPk();return}
+        const cur=mine.pk[g.id],ln=lineOf(g.id);
+        const doc={w:cur.w,s:cur.s,o:cur.o,at:Date.now(),ln:{fav:ln.fav,sp:ln.sp,tot:ln.tot,mlA:ln.mlA==null?null:ln.mlA,mlB:ln.mlB==null?null:ln.mlB},t:teams(g.id,R)};
+        try{await fs.doc('players/'+uid+'/pk/'+g.id).set(doc);mine.pk[g.id]=doc;savePkDraft()}
+        catch(err){alert('Could not submit: '+errMsg(err))}
+        drawPk()}}));
+  });
+  v.append(chips,h('div',{class:'panel'},h('b',{},RN[pkRound]+': '+st.rd[pkRound]+' pts'),h('div',{class:'msg'},'Total '+st.pts+' · Winners '+rec(st.su)+' · ATS '+rec(st.ats)+' · O/U '+rec(st.ou))),
+    h('p',{class:'msg'},'Pick the winner, spread and total, then submit each game. Your line is locked in when you submit. Submitted picks can’t be changed, and each game closes at kickoff.'),list);
+}
+
+/* ---------- player view ---------- */
+function openPlayer(id){viewUid=id;tab='player';show()}
+function drawPlayer(){
+  const v=$('v-player');v.replaceChildren();const R=results();
+  const e=viewUid===uid?Object.assign({pid:uid},mine):entries.find(x=>x.pid===viewUid);
+  if(!e){v.append(h('p',{class:'msg'},'Player not found.'));return}
+  const own=e.pid===uid,showBr=e.sub&&(own||bracketLocked()),b=bracketScore(e,R),p=pkStats(e,R);
+  const back=h('button',{class:'btn'},'← Leaderboard');back.onclick=()=>{tab='board';show()};
+  v.append(h('div',{style:'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px'},back,
+    h('div',{},h('div',{style:'font-size:22px;font-weight:900'},e.name||'?'),h('div',{class:'msg'},'Bracket '+b.pts+' · Pick’em '+p.pts+' · Total '+(b.pts+p.pts)+' · Win '+rec(p.su)+' · ATS '+rec(p.ats)+' · O/U '+rec(p.ou)))));
+  const left=h('div',{class:'panel'},h('h3',{},'Bracket projection'));
+  if(!e.sub)left.append(h('p',{class:'msg'},'No bracket submitted.'));
+  else if(!showBr)left.append(h('p',{class:'msg'},'🔒 Bracket submitted. Everyone’s brackets are revealed at the first kickoff ('+fmtKick('d')+').'));
+  else{
+    const map=h('div',{class:'map'});
+    MAPORDER.forEach((ids,r)=>{const col=h('div',{class:'mcol'},h('h3',{style:'margin:0'},RS[r]));
+      ids.forEach(gid=>{const t=teams(gid,e.picks),pick=e.picks[gid],act=R[gid],mg=h('div',{class:'mg'});
+        t.forEach(s=>{if(!s)return;const on=pick===s;let c='mt'+(on?' p':'');if(on&&act)c+=act===s?' good':' miss';
+          mg.append(h('div',{class:c,style:'--c:'+TEAMS[s][2]},logo(s),h('span',{class:'seed'},String(s)),nm(s),on&&act?h('span',{class:act===s?'ok':'bad',style:'margin-left:auto'},act===s?'✓':'✗'):null))});
+        col.append(mg)});
+      map.append(col)});
+    const ch=e.picks.f;
+    left.append(h('div',{class:'scroll'},map),ch?h('div',{class:'champ'},h('h3',{style:'margin-bottom:6px'},'Champion pick'),h('div',{style:'display:flex;gap:10px;justify-content:center;align-items:center;font-size:20px;font-weight:900'},logo(ch,true),nm(ch)),h('div',{class:'msg'},'Title game total: '+(e.tb==null?'–':e.tb))):null);
+  }
+  const right=h('div',{},h('h3',{},'Pick’em'));
+  GAMES.filter(g=>{const t=teams(g.id,R);return t[0]&&t[1]}).sort((x,y)=>(kickOf(x.id)||9e15)-(kickOf(y.id)||9e15)).forEach(g=>{
+    const pp=(e.pk&&e.pk[g.id])||{},sub=pkDone(pp);
+    right.append(pkCard(g.id,sub?pp:{},{R,edit:false,hide:!own&&!started(g.id)}));
+  });
+  v.append(h('div',{class:'pv'},left,right));
+}
+
+/* ---------- leaderboard ---------- */
+function drawBoard(){
+  const v=$('v-board');v.replaceChildren();const R=results();
+  const chips=h('nav');[['all','Combined'],['br','Bracket'],['pk','Pick’em']].forEach(([k,l])=>{const b=h('button',{class:'chip'+(boardMode===k?' on':'')},l);b.onclick=()=>{boardMode=k;drawBoard()};chips.append(b)});
+  const fin=liveOf('f'),tbA=fin&&fin.fin?(+fin.a)+(+fin.b):null;
+  const tbKey=e=>{if(tbA==null||e.tb==null)return 1e9;const d=tbA-e.tb;return d>=0?d:1e6-d};
+  const rows=entries.filter(e=>e.name&&(e.sub||Object.values(e.pk||{}).some(pkDone))).map(e=>({e,b:bracketScore(e,R),p:pkStats(e,R)}));
+  const tr=(r,i,cells)=>{const n=h('button',{class:'nm'},r.e.name);n.onclick=()=>openPlayer(r.e.pid);
+    return h('tr',{class:r.e.pid===uid?'you':''},h('td',{},String(i+1)),h('td',{},n,r.e.sub?null:h('span',{class:'msg'},' (no bracket)')),...cells.map(c=>h('td',{class:typeof c==='number'?'num':''},String(c))))};
+  const head=cols=>h('tr',{},...['#','Player',...cols].map((c,i)=>h('th',{class:i>1?'num':''},c)));
+  let t;
+  if(boardMode==='all'){rows.sort((a,b)=>(b.b.pts+b.p.pts)-(a.b.pts+a.p.pts)||tbKey(a.e)-tbKey(b.e));
+    t=h('table',{},head(['Total','Bracket','Pick’em','Win','ATS','O/U']));rows.forEach((r,i)=>t.append(tr(r,i,[r.b.pts+r.p.pts,r.b.pts,r.p.pts,rec(r.p.su),rec(r.p.ats),rec(r.p.ou)])));}
+  else if(boardMode==='br'){rows.sort((a,b)=>b.b.pts-a.b.pts||tbKey(a.e)-tbKey(b.e));
+    t=h('table',{},head(['Pts','Correct','Champion','TB']));rows.forEach((r,i)=>{const c=r.e.sub&&bracketLocked()&&r.e.picks&&r.e.picks.f;t.append(tr(r,i,[r.b.pts,r.b.c,c?ab(c):r.e.sub?'🔒':'–',r.e.tb==null||!bracketLocked()?'–':r.e.tb]))});}
+  else{rows.sort((a,b)=>b.p.pts-a.p.pts);
+    t=h('table',{},head([...RS,'Total']));rows.forEach((r,i)=>t.append(tr(r,i,[...r.p.rd,r.p.pts])));}
+  const n=players.filter(x=>x.name).length,ns=players.filter(x=>x.sub).length;
+  v.append(chips,h('div',{class:'panel scroll'},rows.length?t:h('p',{class:'msg'},'No submitted entries yet.')),
+    h('p',{class:'msg'},n+' players joined · '+ns+' brackets submitted. Tap a name to see their bracket and picks. Brackets are revealed at the first kickoff, and pick’em picks at each game’s kickoff. Records are W-L-Push.'));
+}
+
+/* ---------- rules ---------- */
+function drawRules(){
+  $('v-rules').replaceChildren(h('div',{class:'panel rules'},
+    h('h3',{},'Submitting'),h('ul',{},h('li',{},'Bracket picks auto-save as a draft, but only submitted picks count.'),h('li',{},'Once you submit a bracket or a game’s picks, they’re locked by the server and can’t be changed.'),h('li',{},'Brackets must be submitted before the first kickoff. Each pick’em game must be submitted before its own kickoff, and you get the line that was posted when you submitted.')),
+    h('h3',{},'Bracket'),h('ul',{},h('li',{},'ESPN-style base points per correct pick: 10 / 20 / 40 / 80 by round.'),
+      h('li',{},'Difficulty multiplier from 0.5× to 3×, based on the pre-playoff chance your team wins that game. Favorites earn less, upsets earn more. Each button shows its value.')),
+    h('h3',{},'Pick’em'),h('ul',{},h('li',{},'Winner: 10 points × difficulty from the moneyline (0.5× to 3×).'),
+      h('li',{},'Spread and over/under: 10 points each. Pushes score 0.'),h('li',{},'Hit all three in one game: +10 bonus.'),h('li',{},'Round multiplier: R1 1×, QF 1.5×, SF 2×, Final 3×.')),
+    h('h3',{},'Combined'),h('p',{},'Bracket + pick’em points, with winner, ATS and O/U records. Bracket ties go to the closest title-game total without going over.'),
+    h('h3',{},'Scores'),h('p',{},'Scores, kickoff times and later-round lines come from ESPN automatically. The commissioner can override any score.')));
+}
+
+/* ---------- commissioner ---------- */
+const saveCfg=()=>fs.doc('pool/config').set(JSON.parse(JSON.stringify(cfg))).catch(err=>alert('Could not save: '+errMsg(err)));
+const toLocal=ms=>isNaN(ms)?'':new Date(ms-new Date(ms).getTimezoneOffset()*6e4).toISOString().slice(0,16);
+function buildAdmin(){
+  const v=$('v-admin');v.replaceChildren();const R=results();
+  const late=h('button',{class:'btn'},cfg.lateOk?'Close late bracket entries':'Allow late bracket entries');
+  late.onclick=()=>{cfg.lateOk=!cfg.lateOk;saveCfg()};
+  v.append(h('div',{class:'panel'},h('h3',{},'Live scores'),h('p',{class:'msg'},espnOk===true?'✓ ESPN auto-scores are working. Scores refresh every minute for everyone.':espnOk===false?'⚠ Couldn’t reach ESPN. Enter scores below by hand.':'Checking ESPN…'),
+      h('p',{class:'msg'},'Only override a score if ESPN is wrong or missing. Overrides win over ESPN until cleared.')),
+    h('div',{class:'panel'},h('h3',{},'Bracket lock'),h('p',{class:'msg'},'Brackets lock automatically at the first kickoff ('+fmtKick('d')+').'),late));
+  const pl=h('div',{class:'panel scroll'},h('h3',{},'Players'),h('p',{class:'msg'},'Unlock only to fix a genuine mistake before brackets lock. Players can’t unlock their own picks.'));
+  const tbl=h('table',{},h('tr',{},h('th',{},'Player'),h('th',{},'Bracket'),h('th',{},'Pick’em'),h('th',{},'')));
+  entries.filter(e=>e.name).forEach(e=>{
+    const n=Object.values(e.pk||{}).filter(pkDone).length;
+    const u=confirmBtn('Unlock bracket','Tap again',async()=>{try{await fs.doc('players/'+e.pid).update({sub:false,subAt:null})}catch(err){alert('Could not unlock: '+errMsg(err))}},'');
+    u.disabled=!e.sub||bracketLocked();u.style.cssText='padding:4px 10px;min-height:32px;font-size:13px';
+    tbl.append(h('tr',{},h('td',{},e.name),h('td',{},e.sub?'🔒 Submitted':'Draft'),h('td',{},String(n)),h('td',{},u)))});
+  pl.append(tbl);v.append(pl);
+  const grid=h('div',{class:'grid'});
+  GAMES.forEach(g=>{
+    const t=teams(g.id,R);if(!t[0]||!t[1])return;
+    const ln=lineOf(g.id)||{fav:0,sp:'',tot:'',mlA:'',mlB:''},ov=(cfg.live&&cfg.live[g.id])||null,L=ov||{a:'',b:'',st:'',fin:false};
+    const A=ab(t[0]),B=ab(t[1]);
+    const fav=h('select',{},h('option',{value:'0'},A+' favored'),h('option',{value:'1'},B+' favored'));fav.value=String(ln.fav);
+    const I=(val,ph,step)=>h('input',{type:'number',value:val==null?'':val,placeholder:ph,step:step||'any'});
+    const sp=I(ln.sp,'Spread','0.5'),tot=I(ln.tot,'Total','0.5'),ma=I(ln.mlA,A+' ML'),mb=I(ln.mlB,B+' ML');
+    const kk=h('input',{type:'datetime-local',value:toLocal(kickOf(g.id))});
+    const sa=I(L.a,A+' pts'),sbx=I(L.b,B+' pts'),stx=h('input',{type:'text',value:L.st||'',placeholder:'Q3 4:12'});
+    const fin=h('input',{type:'checkbox',checked:!!L.fin});
+    const b=h('button',{class:'btn pri'},'Save');
+    b.onclick=()=>{
+      cfg.lines=cfg.lines||{};cfg.live=cfg.live||{};cfg.kick=cfg.kick||{};
+      if(sp.value!==''&&tot.value!=='')cfg.lines[g.id]={fav:+fav.value,sp:+sp.value,tot:+tot.value,mlA:ma.value===''?null:+ma.value,mlB:mb.value===''?null:+mb.value};
+      if(kk.value)cfg.kick[g.id]=new Date(kk.value).toISOString();
+      if(sa.value!==''&&sbx.value!==''){if(fin.checked&&+sa.value===+sbx.value){alert('A final can’t be tied.');return}
+        cfg.live[g.id]={a:+sa.value,b:+sbx.value,st:fin.checked?'Final':stx.value.slice(0,24),fin:fin.checked};}
+      saveCfg();b.textContent='Saved ✓';
+    };
+    const clr=h('button',{class:'btn'},'Clear score override');clr.disabled=!ov;
+    clr.onclick=()=>{delete cfg.live[g.id];saveCfg()};
+    const live=liveOf(g.id);
+    grid.append(h('div',{class:'panel'},h('h3',{},g.bowl+': '+A+' vs '+B),
+      h('p',{class:'msg'},live?('Now showing: '+A+' '+live.a+', '+B+' '+live.b+' · '+(live.fin?'Final':live.st)+(live.src==='espn'?' (ESPN)':' (override)')):'No score yet'),
+      h('label',{},'Line'),fav,h('div',{class:'row'},sp,tot),h('div',{class:'row'},ma,mb),
+      h('label',{},'Kickoff'),kk,h('label',{},'Score override'),h('div',{class:'row'},sa,sbx),stx,
+      h('label',{style:'display:flex;gap:6px;align-items:center;margin:8px 0'},fin,'Final'),h('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},b,clr)));
+  });
+  v.append(grid);
+}
+
+/* ---------- shell ---------- */
+function tabs(){
+  const nav=$('tabs');nav.replaceChildren();
+  const list=uid?[['bracket','My bracket'],['pk','My pick’em'],['board','Leaderboard'],['rules','Scoring']]:[['join','Join'],['board','Leaderboard'],['rules','Scoring']];
+  if(isOwner)list.push(['admin','Commish']);
+  list.forEach(([k,l])=>{const b=h('button',{class:(tab===k||(tab==='player'&&k==='board'))?'on':''},l);b.onclick=()=>{tab=k;show()};nav.append(b)});
+  const who=$('who');who.replaceChildren();
+  if(uid){const me=players.find(x=>x.pid===uid);const sw=h('button',{},'Switch player');sw.onclick=logout;who.append('Playing as '+(me?me.name:'…'),sw)}
+}
+function show(){
+  if(!uid&&(tab==='bracket'||tab==='pk'))tab='join';
+  if(uid&&tab==='join')tab='bracket';
+  tabs();for(const k of['join','bracket','pk','board','player','rules','admin'])$('v-'+k).hidden=k!==tab;
+  if(tab==='join')drawJoin();if(tab==='bracket')buildBracket();if(tab==='admin')buildAdmin();if(tab==='board')drawBoard();if(tab==='pk')drawPk();if(tab==='rules')drawRules();if(tab==='player')drawPlayer();
+}
+function rebuildEntries(){entries=players.map(p=>Object.assign({},p,{pk:pkAll[p.pid]||{}}))}
+function refresh(){
+  computeLive();drawBug();
+  if(tab==='bracket'&&window.drawBracket)window.drawBracket();
+  if(tab==='board')drawBoard();if(tab==='pk')drawPk();if(tab==='player')drawPlayer();
+  if(tab==='admin'&&!$('v-admin').contains(document.activeElement))buildAdmin();
+}
+async function init(){
+  if(!FIREBASE_CONFIG){$('status').textContent='Setup needed: paste your Firebase config into index.html.';computeLive();drawBug();return}
+  firebase.initializeApp(FIREBASE_CONFIG);
+  fs=firebase.firestore();
+  const cred=await firebase.auth().signInAnonymously();authUid=cred.user.uid;
+  const saved=LS.get('pid');if(saved)uid=saved;
+  $('status').textContent='Make your picks, then submit to lock them in';
+  fs.doc('pool/config').onSnapshot(s=>{if(s.exists)cfg=Object.assign({lines:{},live:{},kick:{},lateOk:false},s.data());cfgReady=true;refresh()},e=>{$('status').textContent='Couldn’t load pool data: '+errMsg(e)});
+  fs.doc('pool/admin').onSnapshot(s=>{
+    adminPid=s.exists?s.data().pid:null;const was=isOwner;isOwner=!!uid&&adminPid===uid;
+    if(!adminPid&&uid&&/commish/.test(location.search+location.hash))offerClaim();
+    if(was!==isOwner)show()});
+  fs.collection('players').onSnapshot(s=>{
+    players=s.docs.map(d=>Object.assign({pid:d.id},d.data()));rebuildEntries();
+    if(uid){const me=players.find(x=>x.pid===uid);
+      if(me&&(!mine.name||me.sub!==mine.sub)){loadMine(me);if(tab==='bracket')buildBracket()}
+      if(!me&&s.docs.length&&!(s.metadata&&s.metadata.fromCache)){/* stale id */}}
+    isOwner=!!uid&&adminPid===uid;tabs();
+    if(tab==='join')drawJoin();refresh();
+  });
+  fs.collectionGroup('pk').onSnapshot(s=>{
+    const all={};s.docs.forEach(d=>{const pid=d.ref.parent.parent.id;(all[pid]=all[pid]||{})[d.id]=d.data()});
+    pkAll=all;rebuildEntries();
+    if(uid){mine.pk=Object.assign({},pkDrafts(),pkAll[uid]||{})}
+    refresh();
+  });
+  show();
+}
+function offerClaim(){
+  const b=h('button',{class:'btn pri',style:'margin:12px 0'},'Claim commissioner');
+  b.onclick=async()=>{try{await fs.doc('pool/admin').set({pid:uid});b.remove()}catch(e){alert('Could not claim: '+errMsg(e))}};
+  const m=document.querySelector('main');if(!m.querySelector('.claim'))m.prepend(h('div',{class:'panel claim',style:'margin-top:14px'},h('p',{class:'msg'},'No commissioner yet. Claim it now. Only one player can, ever.'),b));
+}
+computeLive();tabs();drawBug();
+init().catch(e=>{$('status').textContent='Could not connect: '+errMsg(e)});
+pollEspn();setInterval(()=>{if(!document.hidden)pollEspn()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollEspn()});
+setInterval(()=>{if(tab==='bracket'&&window.drawBracket)window.drawBracket()},60000);
+</script>
+</body>
+</html>
